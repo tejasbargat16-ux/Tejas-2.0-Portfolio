@@ -49,6 +49,7 @@ export default function NexusChat() {
   const [copiedId, setCopiedId] = useState(null);
   const [isListening, setIsListening] = useState(false);
   const [speechSupported, setSpeechSupported] = useState(false);
+  const [ttsEnabled, setTtsEnabled] = useState(false);
 
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
@@ -80,6 +81,67 @@ export default function NexusChat() {
       }
     }
   }, []);
+
+  // Keyboard shortcut: Escape to close chat
+  useEffect(() => {
+    const handleGlobalKey = (e) => {
+      if (e.key === "Escape" && isOpen) {
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleGlobalKey);
+    return () => window.removeEventListener("keydown", handleGlobalKey);
+  }, [isOpen]);
+
+  // Cleanup speech synthesis on unmount
+  useEffect(() => {
+    return () => {
+      if (typeof window !== "undefined" && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+    };
+  }, []);
+
+  const speakText = (text) => {
+    if (typeof window === "undefined" || !window.speechSynthesis) return;
+    try {
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/[*_#`[\]()]/g, " ").replace(/\s+/g, " ");
+      const utterance = new SpeechSynthesisUtterance(clean);
+      utterance.rate = 1.05;
+      utterance.pitch = 1.0;
+      window.speechSynthesis.speak(utterance);
+    } catch (e) {
+      console.warn("Speech synthesis error:", e);
+    }
+  };
+
+  const toggleTts = () => {
+    if (ttsEnabled) {
+      if (typeof window !== "undefined" && window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+      }
+      setTtsEnabled(false);
+    } else {
+      setTtsEnabled(true);
+      speakText("Voice output enabled.");
+    }
+  };
+
+  const handleExportTranscript = () => {
+    const transcript = messages
+      .map((m) => `[${m.timestamp}] ${m.sender.toUpperCase()}:\n${m.text}\n`)
+      .join("\n---\n\n");
+    const blob = new Blob([transcript], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `nexus-chat-${new Date().toISOString().slice(0, 10)}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   // Save session messages
   useEffect(() => {
@@ -177,6 +239,10 @@ export default function NexusChat() {
 
       setMessages((prev) => [...prev, nexusMsg]);
 
+      if (ttsEnabled) {
+        speakText(response.reply);
+      }
+
       if (!isOpen) {
         setHasUnread(true);
       }
@@ -253,6 +319,24 @@ export default function NexusChat() {
             </div>
 
             <div className="nexus-header-controls">
+              <button
+                type="button"
+                className={`nexus-control-btn ${ttsEnabled ? "active-tool" : ""}`}
+                onClick={toggleTts}
+                title={ttsEnabled ? "Mute Voice Output" : "Enable Voice Output"}
+                aria-label={ttsEnabled ? "Mute Voice Output" : "Enable Voice Output"}
+              >
+                <SpeakerIcon active={ttsEnabled} />
+              </button>
+              <button
+                type="button"
+                className="nexus-control-btn"
+                onClick={handleExportTranscript}
+                title="Download Chat Transcript"
+                aria-label="Download conversation transcript"
+              >
+                <DownloadIcon />
+              </button>
               <button
                 type="button"
                 className="nexus-control-btn"
@@ -555,6 +639,32 @@ function MicrophoneIcon() {
       <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
       <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
       <line x1="12" x2="12" y1="19" y2="22" />
+    </svg>
+  );
+}
+
+function SpeakerIcon({ active }) {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: active ? "var(--accent)" : "inherit" }}>
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+      {active ? (
+        <>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </>
+      ) : (
+        <line x1="23" y1="9" x2="17" y2="15" />
+      )}
+    </svg>
+  );
+}
+
+function DownloadIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      <polyline points="7 10 12 15 17 10" />
+      <line x1="12" y1="15" x2="12" y2="3" />
     </svg>
   );
 }

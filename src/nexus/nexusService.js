@@ -355,6 +355,26 @@ function generateLocalKnowledgeReply(query) {
     };
   }
 
+  // Grounded FAQ Matcher from verified TEJAS_PROFILE
+  if (TEJAS_PROFILE.faqs && Array.isArray(TEJAS_PROFILE.faqs)) {
+    const matchedFaq = TEJAS_PROFILE.faqs.find((faq) => {
+      const qWords = faq.q.toLowerCase().replace(/[^a-z0-9 ]/g, "").split(" ");
+      const matchCount = qWords.filter((w) => w.length > 2 && q.includes(w)).length;
+      return matchCount >= Math.min(2, qWords.length);
+    });
+
+    if (matchedFaq) {
+      return {
+        reply: matchedFaq.a,
+        actions: [
+          { label: "View Projects", query: "What projects has he built?" },
+          { label: "Technical Skills", query: "What are his technical skills?" },
+          { label: "Contact Tejas", query: "How can I contact him?" },
+        ],
+      };
+    }
+  }
+
   // Fallback for general or out-of-scope inquiries
   return {
     reply: `I don't have verified portfolio records regarding that specific question.\n\nAs Tejas's AI representative, I specialize in his **engineering background**, **featured hardware/software projects**, **skills**, and **verified contact links**.\n\nWould you like to explore any of these areas, or contact Tejas directly?`,

@@ -4,7 +4,7 @@
    Glassmorphism · Glow · 3D Effects
    ======================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+/* Fonts preconnected and loaded asynchronously in index.html for maximum FCP performance */
 
 /* ---- Custom Properties ---- */
 :root {
@@ -214,15 +214,37 @@ img {
   color: var(--muted);
   transition: color 0.3s, text-shadow 0.3s;
   position: relative;
+  padding: 4px 0;
 }
 
-/* nav underline removed for clean Reference 1 aesthetic */
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text);
+}
+
+.nav-links a.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent-glow);
+  border-radius: 1px;
+}
 
 .build-status {
-  font-size: 0.6rem;
-  letter-spacing: 0.14em;
-  color: #666;
+  display: flex;
+  align-items: center;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
   font-family: var(--font-mono);
+  background: rgba(255, 255, 255, 0.035);
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .build-status b {
@@ -234,6 +256,14 @@ img {
   box-shadow: 0 0 14px var(--green-glow);
   margin-right: 8px;
   animation: pulse-dot 2s ease infinite;
+}
+
+.build-status .telemetry-clock {
+  color: var(--text);
+  font-weight: 600;
+  margin-left: 6px;
+  padding-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .menu {
@@ -451,10 +481,12 @@ img {
 }
 
 .section,
-.identity {
+.identity,
+section[id] {
   position: relative;
   padding: 140px 7vw;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 88px;
 }
 
 .section-no {
@@ -702,11 +734,52 @@ img {
 
 
 /* ---- Skills Section ---- */
+.skills-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 32px 0 28px;
+}
+
 .skills-filter {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin: 32px 0 28px;
+}
+
+.skills-search-wrap {
+  position: relative;
+  min-width: 260px;
+}
+
+.skills-search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 14px 8px 36px;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.skills-search-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 14px var(--accent-subtle);
+}
+
+.skills-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dim);
+  font-size: 0.75rem;
+  pointer-events: none;
 }
 
 .skills-filter button {
@@ -795,6 +868,75 @@ img {
   font-family: var(--font-mono);
 }
 
+/* ---- Project Filter Tabs ---- */
+.projects-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 28px 0 32px;
+}
+
+.projects-filter button {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: all 0.25s var(--ease-out);
+}
+
+.projects-filter button:hover {
+  border-color: var(--border-hover);
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+.projects-filter button.active {
+  background: var(--accent-subtle);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 16px rgba(242, 13, 32, 0.22);
+}
+
+/* ---- Floating Back to Top Button ---- */
+.back-to-top-floating {
+  position: fixed;
+  bottom: 28px;
+  left: 28px;
+  z-index: 800;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+  transition: all 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px);
+}
+
+.back-to-top-floating.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.back-to-top-floating:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 20px var(--accent-glow);
+  transform: translateY(-2px);
+}
 
 /* ---- Projects Section ---- */
 .projects {

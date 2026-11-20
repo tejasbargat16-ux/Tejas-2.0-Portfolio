@@ -20,55 +20,30 @@ import {
   stats
 } from "./data";
 
-/* ---- Cursor Glow ---- */
-function CursorGlow() {
-  const ref = useRef(null);
+/* ---- Live IST Telemetry Clock ---- */
+function useIstClock() {
+  const [timeStr, setTimeStr] = useState("");
   useEffect(() => {
-    const handler = (e) => {
-      if (ref.current) {
-        ref.current.style.left = e.clientX + "px";
-        ref.current.style.top = e.clientY + "px";
+    const updateTime = () => {
+      try {
+        const now = new Date();
+        const istTime = now.toLocaleTimeString("en-US", {
+          timeZone: "Asia/Kolkata",
+          hour12: false,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        });
+        setTimeStr(`${istTime} IST`);
+      } catch {
+        setTimeStr("");
       }
     };
-    window.addEventListener("mousemove", handler, { passive: true });
-    return () => window.removeEventListener("mousemove", handler);
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
   }, []);
-  return <div className="cursor-glow" ref={ref} />;
-}
-
-/* ---- Floating Particles ---- */
-function Particles() {
-  const particles = useRef(
-    Array.from({ length: 35 }, (_, i) => ({
-      id: i,
-      left: Math.random() * 100,
-      top: Math.random() * 100,
-      delay: Math.random() * 25,
-      duration: 18 + Math.random() * 30,
-      size: 1 + Math.random() * 2,
-      opacity: 0.08 + Math.random() * 0.2,
-    }))
-  ).current;
-
-  return (
-    <div className="particles" aria-hidden="true">
-      {particles.map((p) => (
-        <div
-          key={p.id}
-          className="particle"
-          style={{
-            left: `${p.left}%`,
-            top: `${p.top}%`,
-            width: `${p.size}px`,
-            height: `${p.size}px`,
-            opacity: p.opacity,
-            animationDelay: `${p.delay}s`,
-            animationDuration: `${p.duration}s`,
-          }}
-        />
-      ))}
-    </div>
-  );
+  return timeStr;
 }
 
 /* ---- Preloader ---- */
@@ -95,9 +70,10 @@ function Preloader() {
   );
 }
 
-/* ---- Navigation ---- */
-function Nav() {
+/* ---- Navigation with ScrollSpy & Live Telemetry ---- */
+function Nav({ activeSection }) {
   const [open, setOpen] = useState(false);
+  const istTime = useIstClock();
   const items = [
     ["ABOUT", "about"],
     ["SKILLS", "skills"],
@@ -107,24 +83,38 @@ function Nav() {
     ["CONTACT", "contact"],
   ];
   return (
-    <header className="nav">
-      <a href="#top" className="brand">
+    <header className="nav" role="banner">
+      <a href="#top" className="brand" aria-label="Tejas Bargat Portfolio Home">
         TB <span>/ 2.0</span>
       </a>
-      <nav className={open ? "nav-links open" : "nav-links"}>
+      <nav
+        className={open ? "nav-links open" : "nav-links"}
+        aria-label="Main navigation"
+      >
         {items.map(([label, id]) => (
-          <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>
+          <a
+            key={id}
+            href={`#${id}`}
+            className={activeSection === id ? "active" : ""}
+            onClick={() => setOpen(false)}
+          >
             {label}
           </a>
         ))}
       </nav>
-      <div className="build-status">
-        <b /> CURRENTLY BUILDING
+      <div
+        className="build-status"
+        title="Active engineering status and local time (Maharashtra, India)"
+      >
+        <b aria-hidden="true" />
+        <span>CURRENTLY BUILDING</span>
+        {istTime && <span className="telemetry-clock">{istTime}</span>}
       </div>
       <button
         className="menu"
         onClick={() => setOpen((v) => !v)}
         aria-label="Toggle navigation"
+        aria-expanded={open}
       >
         {open ? "✕" : "☰"}
       </button>
@@ -510,18 +500,43 @@ function ContactForm() {
   );
 }
 
+/* ---- Project Filter Categories ---- */
+const PROJECT_FILTERS = [
+  { id: "all", label: "ALL BUILDS", count: 6 },
+  { id: "ai", label: "AI & SOFTWARE", count: 3 },
+  { id: "hardware", label: "HARDWARE & IOT", count: 2 },
+  { id: "web", label: "SYSTEMS & BRANDING", count: 1 },
+];
+
 /* ---- Main App ---- */
 export default function App() {
   const [selectedSkillCategory, setSelectedSkillCategory] = useState("all");
+  const [skillSearch, setSkillSearch] = useState("");
+  const [selectedProjectCategory, setSelectedProjectCategory] = useState("all");
+  const [activeSection, setActiveSection] = useState("");
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   useEffect(() => {
-    /* scroll progress bar */
+    /* scroll progress bar & active section tracking */
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - innerHeight;
       document.documentElement.style.setProperty(
         "--scroll",
         `${max ? (scrollY / max) * 100 : 0}`
       );
+
+      setShowBackToTop(window.scrollY > 450);
+
+      const sectionIds = ["about", "skills", "projects", "journey", "lab", "roadmap", "contact"];
+      const scrollPos = window.scrollY + 140;
+
+      for (let i = sectionIds.length - 1; i >= 0; i--) {
+        const el = document.getElementById(sectionIds[i]);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(sectionIds[i]);
+          break;
+        }
+      }
     };
     addEventListener("scroll", onScroll, { passive: true });
     onScroll();
@@ -552,16 +567,41 @@ export default function App() {
     };
   }, []);
 
-  const filteredSkills =
-    selectedSkillCategory === "all"
-      ? skillsData
-      : skillsData.filter((s) => s.category === selectedSkillCategory);
+  const filteredSkills = skillsData.filter((s) => {
+    const matchesCategory =
+      selectedSkillCategory === "all" || s.category === selectedSkillCategory;
+    const query = skillSearch.toLowerCase().trim();
+    const matchesQuery =
+      !query ||
+      s.name.toLowerCase().includes(query) ||
+      s.detail.toLowerCase().includes(query) ||
+      s.status.toLowerCase().includes(query);
+    return matchesCategory && matchesQuery;
+  });
+
+  const filteredProjects = projects.filter((p) => {
+    if (selectedProjectCategory === "all") return true;
+    if (selectedProjectCategory === "ai") {
+      return (
+        p.id === "nexus-ai" ||
+        p.id === "campuscare-ai" ||
+        p.id === "learning-journey"
+      );
+    }
+    if (selectedProjectCategory === "hardware") {
+      return p.id === "water-tank" || p.id === "solar-tracker";
+    }
+    if (selectedProjectCategory === "web") {
+      return p.id === "tejas-portfolio";
+    }
+    return true;
+  });
 
   return (
     <>
       <Preloader />
       <div className="progress-bar" />
-      <Nav />
+      <Nav activeSection={activeSection} />
 
       <main id="top">
         {/* ---- Hero Section (Exact Master Reference Screenshot 1) ---- */}
@@ -677,17 +717,33 @@ export default function App() {
             and honest progress.
           </p>
 
-          {/* Category Filter Tabs */}
-          <div className="skills-filter">
-            {skillCategories.map((cat) => (
-              <button
-                key={cat.id}
-                className={selectedSkillCategory === cat.id ? "active" : ""}
-                onClick={() => setSelectedSkillCategory(cat.id)}
-              >
-                {cat.label} ({cat.count})
-              </button>
-            ))}
+          {/* Skills Controls: Categories & Real-Time Search */}
+          <div className="skills-controls">
+            <div className="skills-filter" role="tablist" aria-label="Skill categories">
+              {skillCategories.map((cat) => (
+                <button
+                  key={cat.id}
+                  role="tab"
+                  aria-selected={selectedSkillCategory === cat.id}
+                  className={selectedSkillCategory === cat.id ? "active" : ""}
+                  onClick={() => setSelectedSkillCategory(cat.id)}
+                >
+                  {cat.label} ({cat.count})
+                </button>
+              ))}
+            </div>
+
+            <div className="skills-search-wrap">
+              <span className="skills-search-icon" aria-hidden="true">🔍</span>
+              <input
+                type="text"
+                className="skills-search-input"
+                placeholder="Search skills (e.g. Python, ESP32, 8051)..."
+                value={skillSearch}
+                onChange={(e) => setSkillSearch(e.target.value)}
+                aria-label="Filter skills by keyword"
+              />
+            </div>
           </div>
 
           {/* Technical Skills Cards Grid */}
@@ -701,6 +757,11 @@ export default function App() {
                 <p>{s.detail}</p>
               </div>
             ))}
+            {filteredSkills.length === 0 && (
+              <div className="skill-card" style={{ gridColumn: "1 / -1", textAlign: "center", padding: "32px" }}>
+                <p>No skills matched your search "{skillSearch}". Try searching for another language, circuit, or tool.</p>
+              </div>
+            )}
           </div>
         </Reveal>
 
@@ -715,8 +776,24 @@ export default function App() {
             management systems, and disciplined public code logs built to solve
             real friction.
           </p>
+
+          {/* Project Filter Tabs */}
+          <div className="projects-filter" role="tablist" aria-label="Project domains">
+            {PROJECT_FILTERS.map((f) => (
+              <button
+                key={f.id}
+                role="tab"
+                aria-selected={selectedProjectCategory === f.id}
+                className={selectedProjectCategory === f.id ? "active" : ""}
+                onClick={() => setSelectedProjectCategory(f.id)}
+              >
+                {f.label} ({f.count})
+              </button>
+            ))}
+          </div>
+
           <div className="project-grid">
-            {projects.map((p) => (
+            {filteredProjects.map((p) => (
               <ProjectCard p={p} key={p.id} />
             ))}
           </div>
@@ -1048,6 +1125,15 @@ export default function App() {
           </div>
         </footer>
       </main>
+      <button
+        type="button"
+        className={`back-to-top-floating ${showBackToTop ? "visible" : ""}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Scroll back to top"
+        title="Back to Top"
+      >
+        ↑
+      </button>
       <NexusChat />
     </>
   );
