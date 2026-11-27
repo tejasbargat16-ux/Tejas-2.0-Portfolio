@@ -75,12 +75,13 @@ function Nav({ activeSection }) {
   const [open, setOpen] = useState(false);
   const istTime = useIstClock();
   const items = [
-    ["ABOUT", "about"],
-    ["SKILLS", "skills"],
-    ["PROJECTS", "projects"],
-    ["JOURNEY", "journey"],
-    ["ROADMAP", "roadmap"],
-    ["CONTACT", "contact"],
+    ["About", "about"],
+    ["Skills", "skills"],
+    ["Projects", "projects"],
+    ["Journey", "journey"],
+    ["Lab", "lab"],
+    ["Roadmap", "roadmap"],
+    ["Contact", "contact"],
   ];
   return (
     <header className="nav" role="banner">
@@ -107,7 +108,7 @@ function Nav({ activeSection }) {
         title="Active engineering status and local time (Maharashtra, India)"
       >
         <b aria-hidden="true" />
-        <span>CURRENTLY BUILDING</span>
+        <span>ACTIVE WORKBENCH</span>
         {istTime && <span className="telemetry-clock">{istTime}</span>}
       </div>
       <button
@@ -237,7 +238,7 @@ function ProjectCard({ p }) {
               rel="noreferrer"
               className="btn-repo"
             >
-              VIEW REPOSITORY ↗
+              View Repository ↗
             </a>
           )}
           {p.demo && (
@@ -247,7 +248,7 @@ function ProjectCard({ p }) {
               rel="noreferrer"
               className="btn-demo"
             >
-              LIVE DEMO ↗
+              Live Demo ↗
             </a>
           )}
         </div>
@@ -502,10 +503,10 @@ function ContactForm() {
 
 /* ---- Project Filter Categories ---- */
 const PROJECT_FILTERS = [
-  { id: "all", label: "ALL BUILDS", count: 6 },
-  { id: "ai", label: "AI & SOFTWARE", count: 3 },
-  { id: "hardware", label: "HARDWARE & IOT", count: 2 },
-  { id: "web", label: "SYSTEMS & BRANDING", count: 1 },
+  { id: "all", label: "All Builds", count: 6 },
+  { id: "ai", label: "AI & Software", count: 3 },
+  { id: "hardware", label: "Hardware & IoT", count: 2 },
+  { id: "web", label: "Systems & Web", count: 1 },
 ];
 
 /* ---- Main App ---- */
@@ -604,30 +605,24 @@ export default function App() {
       <Nav activeSection={activeSection} />
 
       <main id="top">
-        {/* ---- Hero Section (Exact Master Reference Screenshot 1) ---- */}
+        {/* ---- Hero Section ---- */}
         <section className="hero">
           <div className="hero-bg" aria-hidden="true" />
           <div className="hero-copy">
             <div className="eyebrow">
-              ECE · SOFTWARE · AI · EMBEDDED · ENTREPRENEURSHIP
+              <span className="live-dot" />
+              TGPCET ECE · Year 02 · Maharashtra, India
             </div>
-            <p className="hero-kicker">MAHARASHTRA, INDIA · 2026</p>
+            <p className="hero-kicker">Embedded Hardware • Firmware • Applied AI Systems</p>
             <h1>
-              ENGINEERING
-              <br />
-              THE FUTURE,
-              <br />
-              <em>ONE BUILD</em>
-              <br />
-              AT A TIME.
+              Engineering circuits, embedded firmware, and intelligent software.
             </h1>
             <p className="hero-desc">
-              Second-year ECE student turning curiosity into code, circuits, AI
-              experiments and useful product ideas.
+              Second-year Electronics & Communication Engineering student at TGPCET turning foundational theory into functional prototypes — from 8051 and ESP32 hardware to terminal-first AI architectures.
             </p>
             <div className="actions">
               <a className="btn primary" href="#projects">
-                EXPLORE MY WORK ↓
+                Explore Builds ↓
               </a>
               <a
                 className="btn ghost"
@@ -635,47 +630,40 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                GITHUB ↗
+                GitHub Profile ↗
               </a>
             </div>
           </div>
           <div className="hero-photo-wrap">
             <img src={profile} className="hero-photo" alt="Tejas Rajesh Bargat" />
-            <div className="photo-label">TEJAS / 01</div>
+            <div className="photo-label">Tejas Rajesh Bargat · ECE 2.0</div>
           </div>
         </section>
 
         {/* ---- About Section ---- */}
         <Reveal id="about" className="about section">
-          <div className="section-no">01 / THE BUILDER</div>
+          <div className="section-no">Profile & Ethos</div>
           <div className="two-col">
             <h2>
-              NOT JUST LEARNING TECHNOLOGY.
-              <br />
-              <span>BUILDING WITH IT.</span>
+              Building systems from first principles.
             </h2>
             <div>
               <p>
                 I'm Tejas Rajesh Bargat, a second-year Electronics and
-                Communication Engineering student interested in connecting
-                hardware, software and artificial intelligence.
+                Communication Engineering student focused on the intersection of
+                physical hardware, low-level firmware, and applied artificial intelligence.
               </p>
               <p>
-                I enjoy understanding how systems work, experimenting with new
-                technologies, developing software and building practical
-                engineering projects.
+                Rather than treating software and hardware as isolated silos, I experiment across the full stack — from wiring differential sensor bridges and programming 8051 registers to running local AI toolchains inside Termux on Android.
               </p>
               <p>
-                My journey combines electronics, programming, embedded systems,
-                AI, automation and entrepreneurship. I believe engineering is
-                not just about understanding technology. It's about using it to
-                solve meaningful problems.
+                My objective is to solve concrete problems with working prototypes: automated water tank cutoff controllers, light-seeking solar trackers, campus management tools, and continuous daily coding streaks.
               </p>
               <div className="facts">
-                <span>ECE · YEAR 02 · TGPCET</span>
-                <span>MAHARASHTRA, INDIA</span>
-                <span>GATE 2028 ASPIRANT</span>
-                <span>BUILDING IN PUBLIC</span>
+                <span>TGPCET ECE · Year 02</span>
+                <span>Maharashtra, India</span>
+                <span>GATE 2028 Aspirant</span>
+                <span>Committed in Public</span>
               </div>
             </div>
           </div>
@@ -707,14 +695,13 @@ export default function App() {
 
         {/* ---- Technical Skills Section ---- */}
         <Reveal id="skills" className="section">
-          <div className="section-no">02 / CAPABILITY MAP</div>
+          <div className="section-no">Capabilities</div>
           <h2>
-            THE TOOLS <span>BEHIND THE BUILDS.</span>
+            Tools, languages, and hardware in active use.
           </h2>
           <p className="muted">
-            Organized into learning areas and developing skills across the
-            engineering stack—focusing on practical application, active builds,
-            and honest progress.
+            Taxonomy of engineering competencies spanning embedded microcontrollers,
+            programming languages, terminal environments, and applied AI workflows.
           </p>
 
           {/* Skills Controls: Categories & Real-Time Search */}
@@ -767,14 +754,13 @@ export default function App() {
 
         {/* ---- Featured Projects Section ---- */}
         <Reveal id="projects" className="section projects">
-          <div className="section-no">03 / FEATURED WORK</div>
+          <div className="section-no">Featured Builds</div>
           <h2>
-            IDEAS INTO <span>ENGINEERED SYSTEMS.</span>
+            Physical prototypes and software systems.
           </h2>
           <p className="muted">
-            Physical hardware prototypes, AI assistant concepts, campus
-            management systems, and disciplined public code logs built to solve
-            real friction.
+            Working hardware implementations, terminal-native AI architectures,
+            campus utility applications, and verifiable public code streaks.
           </p>
 
           {/* Project Filter Tabs */}
@@ -801,17 +787,17 @@ export default function App() {
 
         {/* ---- Build Journey Section ---- */}
         <Reveal id="journey" className="section journey">
-          <div className="section-no">04 / BUILD JOURNEY</div>
+          <div className="section-no">Chronicle</div>
           <div className="two-col">
             <div>
-              <div className="eyebrow">CHRONOLOGICAL DEVELOPMENT TIMELINE</div>
+              <div className="eyebrow">Chronological Milestones</div>
               <h2>
-                EVERY BUILD <span>HAS A STORY.</span>
+                Progression from circuits to intelligent systems.
               </h2>
               <p className="muted">
-                An evolving journey from first-principles circuit theory and
-                electronics to embedded firmware, terminal workflows, and
-                intelligent software architectures.
+                An evolving progression from first-principles circuit theory and
+                discrete electronics to embedded firmware, terminal workflows, and
+                modular software architectures.
               </p>
               <a
                 className="text-link"
@@ -819,7 +805,7 @@ export default function App() {
                 target="_blank"
                 rel="noreferrer"
               >
-                EXPLORE ALL REPOSITORIES ON GITHUB ↗
+                Review all repositories on GitHub ↗
               </a>
             </div>
             <div className="journey-phases-list">
@@ -845,13 +831,13 @@ export default function App() {
 
         {/* ---- Engineering Lab Section ---- */}
         <Reveal id="lab" className="section lab">
-          <div className="section-no">05 / ENGINEERING LAB</div>
+          <div className="section-no">Workbench & Lab</div>
           <h2>
-            EXPERIMENT. TEST. <span>BUILD. REPEAT.</span>
+            Breadboard tests, microcontroller logic, and terminal experiments.
           </h2>
           <p className="muted">
-            Hardware breadboards, microcontroller tests, and computational
-            experiments where logic meets physical consequence.
+            Physical breadboard prototypes, sensor calibration circuits, and terminal-based
+            computational workflows where theoretical logic meets real physical consequence.
           </p>
           <div className="lab-grid">
             {labExperiments.map((exp) => (
@@ -881,9 +867,9 @@ export default function App() {
 
         {/* ---- Career Roadmap Section ---- */}
         <Reveal id="roadmap" className="section roadmap">
-          <div className="section-no">06 / CAREER ROADMAP</div>
+          <div className="section-no">Roadmap</div>
           <h2>
-            2026 → <span>2028+</span>
+            2026 to 2028: Groundwork, integration, and GATE.
           </h2>
           <div className="roadmap-list">
             {roadmap.map((item) => (
@@ -900,18 +886,17 @@ export default function App() {
 
         {/* ---- GitHub Proof of Work ---- */}
         <Reveal className="section github-panel">
-          <div className="section-no">07 / PROOF OF WORK</div>
+          <div className="section-no">Verified Code</div>
           <div className="github-box">
             <div>
-              <span className="live-dot" /> GITHUB / ACTIVE LEARNING
+              <span className="live-dot" /> GitHub · Continuous Public Streak
             </div>
             <h2>
-              THE WORK IS <span>IN PROGRESS.</span>
+              Committed in public, verified by code.
             </h2>
             <p>
-              Follow the code, experiments and learning journey instead of
-              taking a polished headline on faith. Every line committed in
-              public.
+              Inspect the repositories, daily commit logs, and hardware schematics
+              firsthand. Every line of code and breadboard iteration tracked publicly on GitHub.
             </p>
             <a
               className="btn primary"
@@ -919,37 +904,37 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
             >
-              OPEN GITHUB ↗
+              Open GitHub Profile ↗
             </a>
           </div>
         </Reveal>
 
         {/* ---- Section 08 / Contact ---- */}
         <Reveal id="contact" className="section contact-section">
-          <div className="section-no">08 / CONTACT</div>
+          <div className="section-no">Get in Touch</div>
 
           {/* Availability Status */}
           <div className="availability-card">
             <div className="availability-status">
               <span className="status-dot green" />
-              <span>OPEN TO COLLABORATION</span>
+              <span>Open to Collaboration</span>
             </div>
             <p className="availability-desc">
-              Interested in meaningful engineering projects, technical discussions and innovative ideas.
+              Available for technical discussions, embedded prototypes, and engineering projects.
             </p>
           </div>
 
           {/* Final CTA */}
           <div className="contact-headline-wrap">
             <h2>
-              LET'S TURN IDEAS <span>INTO REALITY.</span>
+              Start an engineering dialogue.
             </h2>
             <p className="contact-subtitle">
-              Have an interesting project, technical question or creative idea? Let's connect.
+              Whether you have a technical question about embedded hardware, want to discuss an AI architecture, or explore a collaborative build — reach out directly.
             </p>
             <div className="contact-cta-buttons">
               <a href={`mailto:${email}`} className="btn primary">
-                SEND AN EMAIL
+                Send an Email
               </a>
               <a
                 href={linkedin}
@@ -958,7 +943,7 @@ export default function App() {
                 className="btn ghost"
                 aria-label="Connect on LinkedIn"
               >
-                CONNECT ON LINKEDIN ↗
+                LinkedIn ↗
               </a>
               <a
                 href={instagram}
@@ -967,7 +952,7 @@ export default function App() {
                 className="btn ghost"
                 aria-label="Follow on Instagram"
               >
-                FOLLOW ON INSTAGRAM ↗
+                Instagram ↗
               </a>
             </div>
           </div>
@@ -977,11 +962,11 @@ export default function App() {
             {/* Left Column: Direct Info & Professional Interests */}
             <div className="contact-info-col">
               <div className="contact-info-card">
-                <h3>DIRECT CONTACT</h3>
+                <h3>Direct Contact</h3>
 
                 <div className="info-item">
                   <div className="info-label">
-                    <IconMail /> EMAIL
+                    <IconMail /> Email
                   </div>
                   <a href={`mailto:${email}`} className="info-value email-link">
                     {email}
@@ -990,20 +975,20 @@ export default function App() {
                     href={`mailto:${email}`}
                     className="btn ghost btn-sm info-btn"
                   >
-                    COMPOSE EMAIL ↗
+                    Compose Email ↗
                   </a>
                 </div>
 
                 <div className="info-item">
                   <div className="info-label">
-                    <IconMapPin /> LOCATION
+                    <IconMapPin /> Location
                   </div>
                   <div className="info-value">{location}</div>
                 </div>
               </div>
 
               <div className="contact-interests-card">
-                <h3>PROFESSIONAL INTERESTS</h3>
+                <h3>Technical Focus</h3>
                 <p className="interests-sub">
                   Active engineering domains & technical focus areas:
                 </p>
@@ -1021,8 +1006,8 @@ export default function App() {
             <div className="contact-form-col">
               <div className="contact-form-card">
                 <div className="form-card-header">
-                  <h3>SEND A MESSAGE</h3>
-                  <span className="form-card-badge">DIRECT ROUTING</span>
+                  <h3>Send a Message</h3>
+                  <span className="form-card-badge">Direct Routing</span>
                 </div>
                 <p className="form-card-intro">
                   Send a message directly to <code>{email}</code>.
@@ -1035,8 +1020,8 @@ export default function App() {
           {/* 4 Social Connection Cards */}
           <div className="social-cards-section">
             <div className="social-cards-header">
-              <small>04 CHANNELS · VERIFIED NETWORKS</small>
-              <h3>CONNECT ACROSS PLATFORMS</h3>
+              <small>Verified Channels</small>
+              <h3>Connect Across Networks</h3>
             </div>
 
             <div className="social-cards-grid">
@@ -1073,26 +1058,27 @@ export default function App() {
                 <a href="#top" className="brand">
                   TB <span>/ 2.0</span>
                 </a>
-                <div className="footer-name">TEJAS RAJESH BARGAT</div>
+                <div className="footer-name">Tejas Rajesh Bargat</div>
                 <p className="footer-tagline">
-                  ENGINEERING THE FUTURE, ONE BUILD AT A TIME.
+                  Engineering the future, one build at a time.
                 </p>
               </div>
 
               <div className="footer-nav-col">
-                <span className="footer-col-title">NAVIGATION</span>
+                <span className="footer-col-title">Navigation</span>
                 <div className="footer-nav-links">
-                  <a href="#about">ABOUT</a>
-                  <a href="#skills">SKILLS</a>
-                  <a href="#projects">PROJECTS</a>
-                  <a href="#journey">JOURNEY</a>
-                  <a href="#roadmap">ROADMAP</a>
-                  <a href="#contact">CONTACT</a>
+                  <a href="#about">About</a>
+                  <a href="#skills">Skills</a>
+                  <a href="#projects">Projects</a>
+                  <a href="#journey">Journey</a>
+                  <a href="#lab">Lab</a>
+                  <a href="#roadmap">Roadmap</a>
+                  <a href="#contact">Contact</a>
                 </div>
               </div>
 
               <div className="footer-social-col">
-                <span className="footer-col-title">VERIFIED PROFILES</span>
+                <span className="footer-col-title">Profiles</span>
                 <div className="footer-social-links">
                   {socialLinks.map((s) => (
                     <a
@@ -1116,10 +1102,10 @@ export default function App() {
                 © 2026 Tejas Rajesh Bargat. All rights reserved.
               </div>
               <div className="footer-location-tag">
-                MAHARASHTRA, INDIA · TGPCET ECE
+                Maharashtra, India · TGPCET ECE
               </div>
               <a href="#top" className="footer-back-to-top">
-                BACK TO TOP ↑
+                Back to Top ↑
               </a>
             </div>
           </div>

@@ -173,37 +173,37 @@ export const projects = [
 export const skillCategories = [
   {
     id: "all",
-    label: "ALL AREAS",
+    label: "All Areas",
     count: 36
   },
   {
     id: "programming",
-    label: "PROGRAMMING",
+    label: "Programming",
     count: 7
   },
   {
     id: "web",
-    label: "WEB DEVELOPMENT",
+    label: "Web Development",
     count: 6
   },
   {
     id: "embedded",
-    label: "ELECTRONICS & EMBEDDED",
+    label: "Electronics & Embedded",
     count: 12
   },
   {
     id: "ai",
-    label: "AI & TECHNOLOGY",
+    label: "AI & Technology",
     count: 5
   },
   {
     id: "tools",
-    label: "DEV ENVIRONMENT",
+    label: "Dev Environment",
     count: 6
   },
   {
     id: "professional",
-    label: "PROFESSIONAL",
+    label: "Professional",
     count: 5
   }
 ];
@@ -267,31 +267,31 @@ export const skillsData = [
 export const aboutBlocks = [
   {
     code: "01",
-    title: "ENGINEERING",
-    desc: "Electronics, digital systems, and embedded technology."
+    title: "Circuits & Hardware",
+    desc: "Discrete electronics, digital systems, sensor interfaces, and power regulation."
   },
   {
     code: "02",
-    title: "SOFTWARE",
-    desc: "Programming, web development, and software engineering."
+    title: "Firmware & Embedded",
+    desc: "8051 MCU, ESP32, Embedded C, registers, and hardware-software communication."
   },
   {
     code: "03",
-    title: "INTELLIGENCE",
-    desc: "AI experiments, automation, and intelligent applications."
+    title: "Software & AI Systems",
+    desc: "Python, Termux workflows, API routing, conversational agents, and local development."
   },
   {
     code: "04",
-    title: "ENTREPRENEURSHIP",
-    desc: "Product thinking, innovation, and turning ideas into practical solutions."
+    title: "Applied Engineering",
+    desc: "Disciplined problem solving, turning theoretical concepts into functional prototypes."
   }
 ];
 
 /* ---- Build Journey: 5 Chronological Phases ---- */
 export const journeyPhases = [
   {
-    phase: "PHASE 01",
-    title: "FOUNDATION",
+    phase: "Phase 01",
+    title: "Foundation & Circuits",
     subtitle: "First Principles & Circuit Theory",
     description:
       "Grounding in engineering fundamentals: basic electronics, semiconductor devices, digital circuit logic, boolean reduction, and developing structured problem-solving habits.",
@@ -299,13 +299,13 @@ export const journeyPhases = [
       "Engineering fundamentals",
       "Electronics and digital circuits",
       "Programming fundamentals",
-      "Learning problem-solving"
+      "Structured problem solving"
     ],
     status: "COMPLETE"
   },
   {
-    phase: "PHASE 02",
-    title: "SOFTWARE DEVELOPMENT",
+    phase: "Phase 02",
+    title: "Software Development",
     subtitle: "Languages, Syntax & Public Commits",
     description:
       "Deepening practical programming across languages—building discipline with daily Python streaks, Java on Termux, web technologies, and managing repositories with Git and GitHub.",
@@ -319,8 +319,8 @@ export const journeyPhases = [
     status: "ACTIVE"
   },
   {
-    phase: "PHASE 03",
-    title: "HARDWARE & EMBEDDED",
+    phase: "Phase 03",
+    title: "Hardware & Embedded",
     subtitle: "Microcontrollers, Sensors & Actuators",
     description:
       "Bridging logic with physical consequence through 8051 assembly and Embedded C, Arduino UNO sensor integrations, ESP32/ESP8266 Wi-Fi connectivity, and hardware breadboarding.",
@@ -334,8 +334,8 @@ export const journeyPhases = [
     status: "BUILDING"
   },
   {
-    phase: "PHASE 04",
-    title: "AI & PRODUCT DEVELOPMENT",
+    phase: "Phase 04",
+    title: "AI & Systems Integration",
     subtitle: "Intelligent Interfaces & Real Utility",
     description:
       "Exploring applied artificial intelligence through the Nexus AI concept, CampusCare AI campus management system, prompt engineering, API routing, and product-focused problem solving.",
@@ -349,9 +349,9 @@ export const journeyPhases = [
     status: "IN PROGRESS"
   },
   {
-    phase: "PHASE 05",
-    title: "NEXT CHAPTER",
-    subtitle: "Depth, GATE 2028 & Entrepreneurship",
+    phase: "Phase 05",
+    title: "Advanced Engineering & GATE",
+    subtitle: "Depth, GATE 2028 & Engineering Venture",
     description:
       "Preparing seriously for GATE 2028 across CSE/ECE domains while synthesizing embedded intelligence, full-stack ability, and entrepreneurial initiatives into tangible technology ventures.",
     points: [
@@ -437,10 +437,10 @@ export const roadmap = [
 
 /* ---- Key Metrics / Quick Facts ---- */
 export const stats = [
-  { value: 2, label: "YEAR", detail: "B.Tech ECE · TGPCET" },
-  { value: 6, label: "PROJECTS", detail: "Built & Building" },
-  { value: 13, label: "DAYS+", detail: "Python Streak Log" },
-  { value: 36, label: "SKILLS", detail: "Learning Areas" }
+  { value: 2, label: "Academic Year", detail: "B.Tech ECE · TGPCET" },
+  { value: 6, label: "Engineered Builds", detail: "Hardware & Software" },
+  { value: 13, label: "Daily Public Streak", detail: "Python Log (Days+)" },
+  { value: 36, label: "Competencies", detail: "Circuits, Code & Tools" }
 ];
 
 /* ---- Professional Interests ---- */
@@ -458,36 +458,36 @@ export const professionalInterests = [
 export const socialCards = [
   {
     number: "01",
-    label: "GITHUB",
+    label: "GitHub",
     description: "Explore my repositories, programming practice and engineering projects.",
-    buttonText: "EXPLORE GITHUB ↗",
+    buttonText: "Explore GitHub ↗",
     href: "https://github.com/tejasbargat16-ux",
     isExternal: true,
     platform: "github"
   },
   {
     number: "02",
-    label: "LINKEDIN",
+    label: "LinkedIn",
     description: "Connect with me professionally and explore my engineering journey.",
-    buttonText: "CONNECT ON LINKEDIN ↗",
+    buttonText: "Connect on LinkedIn ↗",
     href: "https://www.linkedin.com/in/tejas-bargat-9ab8523b0/",
     isExternal: true,
     platform: "linkedin"
   },
   {
     number: "03",
-    label: "INSTAGRAM",
+    label: "Instagram",
     description: "Follow my personal updates, creative work and activities.",
-    buttonText: "FOLLOW ON INSTAGRAM ↗",
+    buttonText: "Follow on Instagram ↗",
     href: "https://www.instagram.com/_tejas_bargat_01_/",
     isExternal: true,
     platform: "instagram"
   },
   {
     number: "04",
-    label: "EMAIL",
+    label: "Email",
     description: "Contact me for technical discussions, collaborations and interesting ideas.",
-    buttonText: "SEND AN EMAIL ↗",
+    buttonText: "Send an Email ↗",
     href: "mailto:tejasbargat16@gmail.com",
     isExternal: false,
     platform: "email"

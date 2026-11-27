@@ -1,7 +1,7 @@
 /* ==========================================================================
    NEXUS AI — DESIGN SYSTEM & STYLING
    Tejas 2.0 Portfolio Conversational Interface
-   Palette: #080808 (Deep Black), #100B0C (Burgundy Depth), #F20D20 (Vivid Red)
+   Palette: var(--bg) (Deep Black), #100B0C (Burgundy Depth), #F20D20 (Vivid Red)
    ========================================================================== */
 
 /* ---- Floating Launcher Button ---- */
@@ -19,11 +19,11 @@
   align-items: center;
   gap: 10px;
   padding: 10px 16px 10px 14px;
-  background: #100b0c;
-  border: 1px solid rgba(242, 13, 32, 0.55);
+  background: var(--surface);
+  border: 1px solid rgba(229, 130, 41, 0.55);
   border-radius: 999px;
   color: var(--text);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 20px rgba(242, 13, 32, 0.22);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 20px rgba(229, 130, 41, 0.22);
   cursor: pointer;
   transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
               border-color 0.3s ease,
@@ -45,7 +45,7 @@
   position: absolute;
   inset: -2px;
   border-radius: 999px;
-  background: radial-gradient(circle at 50% 50%, rgba(242, 13, 32, 0.3) 0%, transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(229, 130, 41, 0.3) 0%, transparent 70%);
   opacity: 0.6;
   filter: blur(8px);
   pointer-events: none;
@@ -105,7 +105,7 @@
   background: var(--accent);
   border-radius: 50%;
   box-shadow: 0 0 8px var(--accent-glow);
-  border: 2px solid #080808;
+  border: 2px solid var(--bg);
 }
 
 /* ---- Chat Panel Window ---- */
@@ -119,9 +119,9 @@
   height: 600px;
   max-height: calc(100vh - 56px);
   background: #0b090a;
-  border: 1px solid rgba(242, 13, 32, 0.4);
+  border: 1px solid rgba(229, 130, 41, 0.4);
   border-radius: 14px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(242, 13, 32, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(229, 130, 41, 0.18);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -171,8 +171,8 @@
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: rgba(242, 13, 32, 0.12);
-  border: 1px solid rgba(242, 13, 32, 0.35);
+  background: rgba(229, 130, 41, 0.12);
+  border: 1px solid rgba(229, 130, 41, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -188,7 +188,7 @@
   border-radius: 50%;
   background: var(--green);
   box-shadow: 0 0 8px var(--green-glow);
-  border: 1.5px solid #080808;
+  border: 1.5px solid var(--bg);
 }
 
 .nexus-header-text {
@@ -259,8 +259,8 @@
 
 .nexus-control-btn.active-tool {
   color: var(--accent);
-  background: rgba(242, 13, 32, 0.12);
-  border: 1px solid rgba(242, 13, 32, 0.35);
+  background: rgba(229, 130, 41, 0.12);
+  border: 1px solid rgba(229, 130, 41, 0.35);
 }
 
 .nexus-control-btn.close:hover {
@@ -276,7 +276,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  background: radial-gradient(circle at 80% 20%, rgba(242, 13, 32, 0.04) 0%, transparent 60%), #080808;
+  background: radial-gradient(circle at 80% 20%, rgba(229, 130, 41, 0.04) 0%, transparent 60%), var(--bg);
   scroll-behavior: smooth;
 }
 
@@ -308,8 +308,8 @@
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  background: rgba(242, 13, 32, 0.15);
-  border: 1px solid rgba(242, 13, 32, 0.35);
+  background: rgba(229, 130, 41, 0.15);
+  border: 1px solid rgba(229, 130, 41, 0.35);
   color: var(--accent);
   display: flex;
   align-items: center;
@@ -342,7 +342,7 @@
 
 .nexus-bubble.user-bubble {
   background: #200d11;
-  border: 1px solid rgba(242, 13, 32, 0.4);
+  border: 1px solid rgba(229, 130, 41, 0.4);
   color: #fff;
   border-bottom-right-radius: 2px;
 }
@@ -446,8 +446,8 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   padding: 5px 10px;
-  background: rgba(242, 13, 32, 0.08);
-  border: 1px solid rgba(242, 13, 32, 0.3);
+  background: rgba(229, 130, 41, 0.08);
+  border: 1px solid rgba(229, 130, 41, 0.3);
   border-radius: 4px;
   color: var(--text);
   cursor: pointer;
@@ -544,8 +544,8 @@
 }
 
 .nexus-suggestion-pill:hover {
-  background: rgba(242, 13, 32, 0.1);
-  border-color: rgba(242, 13, 32, 0.4);
+  background: rgba(229, 130, 41, 0.1);
+  border-color: rgba(229, 130, 41, 0.4);
   color: var(--text);
 }
 
@@ -561,7 +561,7 @@
 
 .nexus-input-field {
   flex: 1;
-  background: #080808;
+  background: var(--bg);
   border: 1px solid var(--border);
   border-radius: 6px;
   padding: 10px 12px;
@@ -578,7 +578,7 @@
 
 .nexus-input-field:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(242, 13, 32, 0.15);
+  box-shadow: 0 0 0 1px var(--accent), 0 0 12px rgba(229, 130, 41, 0.15);
 }
 
 .nexus-input-field::placeholder {
@@ -612,7 +612,7 @@
 }
 
 .nexus-icon-btn.active-mic {
-  background: rgba(242, 13, 32, 0.15);
+  background: rgba(229, 130, 41, 0.15);
   border-color: var(--accent);
   color: var(--accent);
   animation: pulse-dot 1s infinite alternate;
